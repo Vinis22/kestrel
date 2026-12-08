@@ -1,0 +1,39 @@
+version: '3'
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "5438:5432"
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    environment:
+      POSTGRES_DB: kestrel
+      POSTGRES_USER: kestrel
+      POSTGRES_PASSWORD: kestrel
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "postgres", "-U", "kestrel"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/kestrel
+      SPRING_DATASOURCE_USERNAME: kestrel
+      SPRING_DATASOURCE_PASSWORD: kestrel
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3010:8080"
+    depends_on:
+      backend:
+        condition: service_healthy

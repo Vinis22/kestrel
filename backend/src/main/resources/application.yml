@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: kestrel
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/kestrel}
+    username: ${SPRING_DATASOURCE_USERNAME:kestrel}
+    password: ${SPRING_DATASOURCE_PASSWORD:kestrel}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
