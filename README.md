@@ -1,7 +1,7 @@
 # Kestrel — FinOps LLM Router & Semantic Cache
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
-![Stack](https://img.shields.io/badge/Stack-Python%20%7C%20FastAPI%20%7C%20PostgreSQL%20pgvector%20%7C%20Vue%203-0f172a)
+![Stack](https://img.shields.io/badge/Stack-Java%20%7C%20Spring%20Boot%20%7C%20PostgreSQL%20pgvector%20%7C%20Vue%203-0f172a)
 
 **Kestrel** é um roteador inteligente de LLMs com **Cache Semântico** baseado em **PostgreSQL (`pgvector` + índice HNSW)**. Ele intercepta prompts equivalentes ou semanticamente próximos (similaridade de cosseno ≥ 0.94) e responde em ~12ms a custo zero de tokens, reduzindo drasticamente gastos com APIs de IA em produção.
 
@@ -22,7 +22,7 @@
 Client / UI (Vue 3)
        │
        ▼
-FastAPI Router ──► Embedding & Cosine Search ──► PostgreSQL (pgvector / HNSW)
+Spring Boot Router ──► Embedding & Cosine Search ──► PostgreSQL (pgvector / HNSW)
        │                                               │
        ├─ Cache HIT (≥ 0.94) ◄─────────────────────────┘ (~12ms, $0.00)
        │
